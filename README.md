@@ -19,6 +19,12 @@ git commit -m "Update site"
 git push origin master
 ```
 
+推送需要凭据。本机已登录 GitHub CLI（账号 `vther`），执行一次下面这句，之后 `git push` 就不会再要求输入 token：
+
+```powershell
+gh auth setup-git
+```
+
 推送后约 1 分钟内 GitHub Pages 会自动重新构建（可用 `gh api repos/vther/vther.github.io/pages/builds/latest` 查看状态）。
 
 ## 旧站备份
