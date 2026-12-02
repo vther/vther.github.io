@@ -8,9 +8,15 @@
 
 ## 发音音频
 
-`index.html` 由 `resources/hollow_knight_english_adventure_v6.html` 生成：在 v5 的基础上内嵌了 30 个单词的 mp3（en-GB），点击 ♫ 直接播放音频，不再依赖浏览器语音合成（微信内置浏览器没有 TTS，所以 v5 在微信里点了没声音）。
+`index.html` 由 `resources/hollow_knight_english_adventure_v6.html` 生成：在 v5 的基础上内嵌了 30 个单词的发音 mp3，点击 ♫ 直接播放音频，不再依赖浏览器语音合成（微信内置浏览器没有 TTS，所以 v5 在微信里点了没声音）。
 
-生成脚本：`work/build_v6.py`（v5 → v6，可重复执行，结果一致）。若 v5 内容有更新，重新跑一次即可。
+音频来源（混合）：
+- 29 个词用有道词典的**英音**录音（`type=1`）
+- `map` 的英音有道只提供 WAV（48kHz、106KB），换成**美音** mp3（`type=2`，9.8KB）；格式与体积更稳
+
+生成脚本（都在 `work/` 下，可重复执行）：
+- `make_mixed.py` → 汇总 30 段音频到 `work/audio_mixed/`
+- `build_v6.py` → v5 + 音频 → `resources/..._v6.html`
 
 ## 如何更新
 
