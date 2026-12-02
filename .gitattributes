@@ -1,0 +1,8 @@
+# 媒体文件按二进制处理，避免 autocrlf 换行转换把内容改坏
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.mp3 binary
+*.m4a binary
+*.ico binary
