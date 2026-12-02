@@ -813,7 +813,7 @@ const DATA = {"words":[{"id":"a-an","en":"a / an","zh":"一个","cat":"功能","
   // ---------- today view ----------
   function renderToday() {
     const mastered = DATA.words.filter((w) => status(w) === 2).length;
-    const left = TOTAL - mastered;
+    const fresh = DATA.words.filter((w) => status(w) === 0).length;
     const rem = remaining();
     const newLeft = daily.newIds.filter((id) => !daily.done.includes(id)).length;
     const reviewLeft = daily.reviewIds.filter((id) => !daily.done.includes(id)).length;
@@ -824,11 +824,11 @@ const DATA = {"words":[{"id":"a-an","en":"a / an","zh":"一个","cat":"功能","
     $('#heroSub').textContent = rem.length
       ? '一天一点点。先看图片，再听发音，最后告诉我们：记住了吗？'
       : '想继续的话，可以再复习几个，或者去词库随便逛逛。';
-    $('#startBtn').textContent = rem.length ? `开始今天的学习 · ${rem.length} 个` : '再复习 5 个';
+    $('#startBtn').textContent = rem.length ? `开始今天的学习 · ${rem.length} 个` : '再复习一组';
     $('#startBtn').dataset.mode = rem.length ? 'daily' : 'review';
 
     $('#statMastered').textContent = mastered;
-    $('#statLeft').textContent = left;
+    $('#statLeft').textContent = fresh;
     $('#statStreak').textContent = state.streak.count || 0;
     $('#topProgress').textContent = `${mastered} / ${TOTAL} 词`;
 
